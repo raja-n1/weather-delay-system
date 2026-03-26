@@ -12,10 +12,12 @@ try {
   process.exit(1);
 }
 
+const API_KEY = process.env.API_KEY;
+
 // function to get weather
 async function fetchWeather(city) {
   try {
-    const api = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${process.env.API_KEY}`;
+    const api = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}`;
     const response = await axios.get(api);
 
     return response.data.weather[0].main;
@@ -25,11 +27,12 @@ async function fetchWeather(city) {
   }
 }
 
+// generating delay message
 function createMessage(name, city, weather) {
-  return `Hi ${name}, your order for ${city} is delayed due to ${weather}. Sorry for the delay.`;
+  return `Hi ${name}, your order for ${city} is delayed due to ${weather}. We appreciate your patience!`;
 }
 
-
+// logic to process orders
 async function run() {
   try {
     const updated = await Promise.all(
@@ -62,7 +65,7 @@ async function run() {
 
     fs.writeFileSync("orders.json", JSON.stringify(updated, null, 2));
 
-    console.log("Done processing orders!");
+    console.log("All orders processed!");
   } catch (err) {
     console.log("Something went wrong:", err.message);
   }

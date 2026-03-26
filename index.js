@@ -46,8 +46,7 @@ async function run() {
         if (
           weather === "Rain" ||
           weather === "Snow" ||
-          weather === "Extreme" ||
-          weather === "Clouds"
+          weather === "Extreme"
         ) {
           item.status = "Delayed";
           item.message = createMessage(

@@ -13,7 +13,7 @@ Node.js based automation system for checking weather conditions using OpenWeathe
 1. Install dependencies:
    npm install
 
-2. Add your API key in .env file
+2. Add API key in .env file
 
 3. Run the script:
    node index.js

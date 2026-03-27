@@ -3,7 +3,8 @@
     "order_id": "1001",
     "customer": "Alice Smith",
     "city": "New York",
-    "status": "Pending"
+    "status": "Delayed",
+    "message": "Hi Alice Smith, your order for New York is delayed due to Rain. We appreciate your patience!"
   },
   {
     "order_id": "1002",
